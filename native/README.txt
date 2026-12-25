@@ -13,10 +13,13 @@ file. Omit "test" for a normal build. Quit any running version before rebuilding
 This is a local development build without Developer ID signing or notarization.
 Keep macOS security protections enabled if launch is blocked.
 
-Select a character, move the pointer and try the Tricks tab. Sound is off
-initially. Close the playground to leave the pet running. Use the Dock icon
-to reopen it and Command-Q to quit. No privacy permissions are requested.
-Preferences reset on quit. Full-screen apps can obscure the pet.
+Click the menu bar portrait to switch characters, toggle sounds, open the
+playground or settings, or quit. Closing the window leaves the app running
+without a Dock icon. Turn Desktop Pal Off pauses the pet and closes its
+eyes in the menu bar. You can still change characters. Choose Turn Desktop
+Pal On to resume. Sound starts off. Preferences reset on quit.
+
+No privacy permissions are requested. Full-screen apps can obscure the pet.
 
 See Sounds/CREDITS.txt for the recordings, edits and licenses. No additional
 license for the original code or artwork is granted in this archive.

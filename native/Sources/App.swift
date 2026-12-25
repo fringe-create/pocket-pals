@@ -25,9 +25,11 @@ final class Controller: NSObject, NSApplicationDelegate {
     let window = NSWindow(contentRect:NSRect(x:0,y:0,width:460,height:638),
                           styleMask:[.titled,.closable,.miniaturizable,.fullSizeContentView],backing:.buffered,defer:false)
     let desk = Canvas(), preview = Canvas()
-    var pal = Pal.dog
+    let statusItem = NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
+    var trackingStatusMenu = false
+    private(set) var pal = Pal.dog
     var size: CGFloat = 76
-    var paused = false
+    private(set) var paused = false
     var desktop = Motion(), play = Motion()
     var timer: Timer?
     var previous = ProcessInfo.processInfo.systemUptime
@@ -70,6 +72,7 @@ final class Controller: NSObject, NSApplicationDelegate {
             drawPal(pal,desktop,time,desk.bounds)
         }
         window.isReleasedWhenClosed = false
+        window.collectionBehavior.insert(.moveToActiveSpace)
         window.title = "Pocket Pals"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
@@ -101,6 +104,7 @@ final class Controller: NSObject, NSApplicationDelegate {
         actions.addItem(withTitle:"Close Playground",action:#selector(NSWindow.performClose(_:)),keyEquivalent:"w")
         actions.addItem(withTitle:"Quit Pocket Pals",action:#selector(quit),keyEquivalent:"q").target = self
         NSApp.mainMenu = menu
+        installStatusMenu()
         window.center()
         update()
         panel.orderFrontRegardless()
@@ -178,13 +182,18 @@ final class Controller: NSObject, NSApplicationDelegate {
             }
             DispatchQueue.main.asyncAfter(deadline:.now()+5) { self.quit() }
         }
-        let ticker = Timer(timeInterval:1/60,repeats:true) { [weak self] _ in self?.update() }
-        RunLoop.main.add(ticker,forMode:.common)
-        timer = ticker
+        startTicker()
+        if CommandLine.arguments.contains("--menu-test") {
+            DispatchQueue.main.async { self.verifyMenu() }
+        }
     }
     @objc func selectPal(_ sender:NSButton) {
+        if let character = Pal(rawValue:sender.tag) { choose(character) }
+    }
+    func choose(_ character:Pal) {
         voices.stop()
-        pal = Pal(rawValue:sender.tag)!
+        pal = character
+        syncStatusMenu()
         play.perform(.leap,at:time)
         desktop.perform(.leap,at:time)
         input = InputCounts()
@@ -194,11 +203,22 @@ final class Controller: NSObject, NSApplicationDelegate {
         size = CGFloat(sender.doubleValue.rounded())
         preview.needsDisplay = true
     }
+    private func startTicker() {
+        guard timer == nil else { return }
+        let ticker = Timer(timeInterval:1/60,repeats:true) { [weak self] _ in self?.update() }
+        RunLoop.main.add(ticker,forMode:.common)
+        timer = ticker
+    }
     @objc func toggle() {
         paused.toggle()
-        if paused { voices.stop(); timer?.fireDate = .distantFuture; panel.orderOut(nil) }
-        else {
-            timer?.fireDate = Date()
+        syncStatusMenu()
+        if paused {
+            voices.stop()
+            timer?.invalidate()
+            timer = nil
+            panel.orderOut(nil)
+        } else {
+            startTicker()
             desktop = Motion()
             previous = ProcessInfo.processInfo.systemUptime
             input = InputCounts()
@@ -208,8 +228,9 @@ final class Controller: NSObject, NSApplicationDelegate {
         preview.needsDisplay = true
     }
     @objc func show() {
-        window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)
+        if window.isMiniaturized { window.deminiaturize(nil) }
+        window.makeKeyAndOrderFront(nil)
     }
     @objc func quit() { NSApp.terminate(nil) }
     func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool) -> Bool {
@@ -217,7 +238,7 @@ final class Controller: NSObject, NSApplicationDelegate {
         return true
     }
     func update() {
-        guard !paused else { return }
+        guard !paused && !trackingStatusMenu else { return }
         let now = ProcessInfo.processInfo.systemUptime
         let dt = now-previous
         previous = now

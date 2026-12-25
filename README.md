@@ -16,11 +16,13 @@ The browser companion stays inside the meadow. Modern JavaScript, Canvas, WebP a
 - [Native Swift source ZIP](docs/downloads/Pocket-Pals-source.zip) for building locally on a Mac with Xcode and its SDK. Extract and follow README.txt inside. No third-party packages. Intel and older macOS releases are untested.
 - [SHA-256 checksums](docs/downloads/SHA256SUMS.txt). From the folder containing both ZIPs and the checksum file, run `shasum -a 256 -c SHA256SUMS.txt`. These hashes check file integrity, not publisher identity.
 
-The desktop pet uses a click-through overlay and samples pointer position and aggregate mouse event counts. It needs no Accessibility, Input Monitoring or Screen Recording permissions. It works offline. Closing the window leaves your pet running. Click the Dock icon for controls or press Command-Q while active to quit. Preferences reset on quit. Some full-screen or system windows may hide the pet. Multi-display geometry has simulated coverage. Physical multi-monitor testing is incomplete.
+The desktop pet uses a click-through overlay and samples pointer position and aggregate mouse event counts. It needs no Accessibility, Input Monitoring or Screen Recording permissions. It works offline. It adds no login item.
+
+Click the **character portrait in the menu bar** to choose Sophie, Pip or Marmalade, toggle Animal Sounds, open the playground or settings, or quit. Closing the playground keeps the app running without a Dock icon. **Turn Desktop Pal Off** hides the pet and stops animation and current audio. The portrait closes its eyes and still follows character changes. Choose **Turn Desktop Pal On** to resume. Preferences reset on quit. Some full-screen or system windows may hide the pet. Multi-display geometry has simulated coverage. Physical multi-monitor testing is incomplete.
 
 ## Hosting
 
-The repository root contains this README and the docs folder. For branch-based GitHub Pages hosting, select the branch containing these files and the **/docs** directory. Keep its directory structure and case unchanged. For local HTTP testing from this directory, use `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8000/.
+The repository root contains this README, the docs folder and the [native Swift source](native/) included in the source ZIP. For branch-based GitHub Pages hosting, select the branch containing these files and the **/docs** directory. Keep its directory structure and case unchanged. For local HTTP testing from this directory, use `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8000/.
 
 ## Credits and rights
 

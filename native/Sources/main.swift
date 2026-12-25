@@ -7,7 +7,7 @@ if CommandLine.arguments.contains("--stress") {
     let app = NSApplication.shared
     let controller = Controller()
     controller.smoke = CommandLine.arguments.contains("--smoke")
-    app.setActivationPolicy(controller.smoke ? .accessory : .regular)
+    app.setActivationPolicy(.accessory)
     app.delegate = controller
     app.run()
 }

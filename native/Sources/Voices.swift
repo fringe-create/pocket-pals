@@ -35,6 +35,7 @@ final class Voices {
 extension Controller {
     @objc func changeSound(_ sender:NSSwitch) {
         voices.enabled = sender.state == .on
+        syncStatusMenu()
         input = InputCounts()
     }
 
