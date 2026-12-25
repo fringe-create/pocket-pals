@@ -12,7 +12,7 @@ The browser companion stays inside the meadow. Modern JavaScript, Canvas, WebP a
 
 ## Mac downloads
 
-- [Apple silicon app ZIP](docs/downloads/Pocket-Pals-arm64.zip) for **macOS 26 or later**. Extract the ZIP before opening the app. This ad hoc signature provides no verified developer identity. The app is **not Developer ID signed or notarized**. Gatekeeper may block a downloaded copy. Do not weaken security settings to open it.
+- [Apple silicon app ZIP](docs/downloads/Pocket-Pals-arm64.zip) for **macOS 26 or later**. Version 1.0.1 (build 2) is signed with Developer ID and notarized by Apple, with the ticket stapled to the app. Quit any running copy, unzip the download, move **Pocket Pals.app** to Applications and open it there.
 - [Native Swift source ZIP](docs/downloads/Pocket-Pals-source.zip) for building locally on a Mac with Xcode and its SDK. Extract and follow README.txt inside. No third-party packages. Intel and older macOS releases are untested.
 - [SHA-256 checksums](docs/downloads/SHA256SUMS.txt). From the folder containing both ZIPs and the checksum file, run `shasum -a 256 -c SHA256SUMS.txt`. These hashes check file integrity, not publisher identity.
 
