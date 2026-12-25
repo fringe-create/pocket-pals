@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffcf6">
+<title>Pocket Pals · Playground</title>
+<link rel="icon" href="art/paw.svg">
+<link rel="stylesheet" href="play.css">
+<script defer src="play.js"></script>
+</head>
+<body>
+<header>
+<h1><img src="art/paw.svg" alt="">Pocket Pals</h1>
+<nav id="pals" aria-label="Choose your pal"></nav>
+<div class="tools">
+<button id="sound" class="round" aria-label="Animal sounds" title="Animal sounds" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/></svg></button>
+<button class="primary" id="get"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get for Mac</button>
+</div>
+</header>
+<main>
+<section id="field" aria-label="Playground">
+<canvas width="224" height="224" id="pet" aria-label="Sophie"></canvas>
+<button id="ball" aria-label="Throw the ball" title="Drag or tap to toss"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" fill="#ff7051" stroke="#fffceb" stroke-width="3"/><path d="M12 11q13 14 26 0M12 39q13-14 26 0" fill="none" stroke="#ffe87d" stroke-width="5"/><ellipse cx="14" cy="21" rx="3" ry="4" fill="#ffb7a2"/></svg></button>
+<div id="state"></div>
+<div class="controls">
+<button id="pause" class="round" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="off" stroke-width="4" d="M8 6v12M16 6v12"/><path class="on" d="m7 4 12 8-12 8z" fill="currentColor"/></svg></button>
+<button id="settings" class="round" aria-label="Play settings" title="Play settings"><svg viewBox="0 0 24 24"><path d="M4 7h6m5 0h5M4 17h2m5 0h9"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+</div>
+<div class="hint">Move or tap to play <b>·</b> Drag the ball to toss</div>
+</section>
+<div class="row"><h2>Tricks</h2><button id="surprise"><svg viewBox="0 0 24 24"><path d="m10 4 2.5 6L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-3zM19 2v6m-3-3h6"/></svg>Surprise me</button></div>
+<div id="tricks" role="group" aria-label="Tricks"></div>
+<noscript>Enable JavaScript to play with your pals.</noscript>
+</main>
+<footer><span>Plays in this page. Get the Mac app for a desktop companion.</span><a href="sounds/CREDITS.txt">Audio credits</a></footer>
+<dialog id="options" aria-labelledby="settingsTitle">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="settingsTitle">Play settings</h2>
+<label>Pal size <input id="size" type="range" min="65" max="140" value="100"></label>
+<label>Fall asleep after <select id="bed"><option value="3">3 seconds</option><option selected value="5">5 seconds</option><option value="10">10 seconds</option><option value="30">30 seconds</option><option value="Infinity">Never</option></select></label>
+<label>Follow speed <select id="speed"><option value="5">Relaxed</option><option selected value="10">Normal</option><option value="20">Snappy</option></select></label>
+<label>Animation speed <select id="rate"><option value=".5">Half speed</option><option selected value="1">Normal</option><option value="1.5">Fast</option></select></label>
+<label>Click reaction <select id="reaction"><option value="paws">Paws &amp; hearts</option><option value="9">Hearts</option><option value="12">Speak</option><option value="0">Off</option></select></label>
+<label>Scroll &amp; shake <input id="gestures" type="checkbox" checked></label>
+<p>Try left and right clicks for different paws, middle click for hearts, or shake the pointer for a wiggle. Scroll in the meadow to roll.</p>
+</dialog>
+<dialog id="mac" aria-labelledby="macTitle">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="macTitle">Pocket Pals for Mac</h2>
+<p><strong>Apple silicon · macOS 26 or later</strong></p>
+<p>This local build is ad hoc signed. It has no Developer ID signature or Apple notarization. Gatekeeper may block it after download.</p>
+<a class="primary" download href="downloads/Pocket-Pals-arm64.zip">Download Mac app (.zip)</a>
+<p>Unzip and open Pocket Pals. If macOS blocks it, keep your security settings intact. You can build from source with Xcode or keep playing here.</p>
+<a download href="downloads/Pocket-Pals-source.zip">Swift source &amp; build instructions</a> · <a href="downloads/SHA256SUMS.txt">Checksums</a>
+</dialog>
+<div role="status" id="message" hidden></div>
+</body></html>

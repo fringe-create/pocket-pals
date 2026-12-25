@@ -1,0 +1,29 @@
+Pocket Pals audio credits
+
+Sophie.wav
+Tiny Dog Bark by qubodup, 22 June 2025
+https://freesound.org/people/qubodup/sounds/813120/
+Based on Dog Shih Tzu Bark Single 06.wav by Glitchedtones.
+Both released under CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Edits include a small pitch and speed reduction, filtering, fades and level adjustment.
+This is a real small dog recording. The breed of the recorded dog is Shih Tzu.
+
+Marmalade.wav
+Meow.ogg by Dan Crosby (Dcrosby), 29 October 2006. His cat Silas meowing.
+https://commons.wikimedia.org/wiki/File:Meow.ogg
+Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+Trimmed, filtered, faded, level adjusted and converted to mono PCM.
+The adapted Marmalade.wav is distributed under the same CC BY-SA 3.0 license.
+
+Pip.wav
+Guinea Pig Chirping.ogg by The undertow, 26 March 2007
+https://commons.wikimedia.org/wiki/File:Guinea_Pig_Chirping.ogg
+Released into the public domain by its author.
+Two excerpts were filtered, slowed to different pitches and mixed with
+a low, softened layer of the CC0 dog recording credited above.
+This is a fictional hatchling call. The new mix is released under CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+All three clips are 24 kHz mono PCM WAV files. No endorsement is implied.
