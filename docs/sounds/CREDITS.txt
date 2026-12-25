@@ -27,3 +27,9 @@ This is a fictional hatchling call. The new mix is released under CC0 1.0
 https://creativecommons.org/publicdomain/zero/1.0/
 
 All three clips are 24 kHz mono PCM WAV files. No endorsement is implied.
+
+Pocket Pals film (media/pocket-pals.mp4)
+The music, the sound effects and Marmalade's mew in the film were synthesized
+for it. No samples or existing songs were used for them. Sophie's bark and
+Pip's call are the Sophie.wav and Pip.wav clips credited above, both CC0.
+Marmalade.wav is not used in the film.
